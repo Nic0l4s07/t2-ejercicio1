@@ -50,4 +50,13 @@ class ServicioRegistroHabitacionTest {
         assertEquals("Ingrese una habitación valida", resultado);
         verify(repositorioReserva, never()).guardar(any());
     }
+
+    @Test
+    @DisplayName("HAB-003: Rechazar cuando el nombre tiene menos de cuatro caracteres")
+    void shouldRejectWhenClientNameIsTooShort() {
+        String resultado = servicio.registrar("101", "Ana", HOY.plusDays(5));
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verify(repositorioReserva, never()).guardar(any());
+    }
 }
