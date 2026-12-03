@@ -28,6 +28,9 @@ public class ServicioRegistroHabitacion {
         if (!nombreCliente.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]{4,}")) {
             return NOMBRE_INVALIDO;
         }
+        if (!fechaReserva.isAfter(proveedorFecha.fechaActual())) {
+            return FECHA_INVALIDA;
+        }
         repositorioReserva.guardar(new Reserva(numeroHabitacion, nombreCliente, fechaReserva));
         return REGISTRO_EXITOSO;
     }
