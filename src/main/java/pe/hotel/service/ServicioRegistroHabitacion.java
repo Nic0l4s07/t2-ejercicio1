@@ -16,6 +16,9 @@ public class ServicioRegistroHabitacion {
     }
 
     public String registrar(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        if (!numeroHabitacion.matches("[123]\\d{2}")) {
+            return "Ingrese una habitación valida";
+        }
         repositorioReserva.guardar(new Reserva(numeroHabitacion, nombreCliente, fechaReserva));
         return "El registro ha sido exitoso";
     }
