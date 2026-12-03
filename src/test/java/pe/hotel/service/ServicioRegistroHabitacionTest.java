@@ -59,4 +59,15 @@ class ServicioRegistroHabitacionTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
         verify(repositorioReserva, never()).guardar(any());
     }
+
+    @Test
+    @DisplayName("HAB-004: Rechazar cuando la fecha de reserva no es mayor a la actual")
+    void shouldRejectWhenReservationDateIsNotAfterToday() {
+        when(proveedorFecha.fechaActual()).thenReturn(HOY);
+
+        String resultado = servicio.registrar("101", "Carlos", HOY);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verify(repositorioReserva, never()).guardar(any());
+    }
 }
