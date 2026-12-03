@@ -41,4 +41,13 @@ class ServicioRegistroHabitacionTest {
         assertEquals("El registro ha sido exitoso", resultado);
         verify(repositorioReserva).guardar(any(Reserva.class));
     }
+
+    @Test
+    @DisplayName("HAB-002: Rechazar cuando el numero de habitacion es invalido")
+    void shouldRejectWhenRoomNumberIsInvalid() {
+        String resultado = servicio.registrar("401", "Carlos", HOY.plusDays(5));
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verify(repositorioReserva, never()).guardar(any());
+    }
 }
